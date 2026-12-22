@@ -67,7 +67,7 @@ class Dish:
     def describe(self):
         # One line of text. It calls self.price() and self.prep_minutes(), so each
         # child automatically uses its OWN rule (this is polymorphism)
-        return f"{self._name} | {self.price():.2f} | {self.prep_minutes()} min"
+       return f"Name: {self._name} | Price: {self.price():.2f} | Prep time: {self.prep_minutes()} min"
 
     def to_dict(self):
         # Turns the dish into a dictionary so it can be saved to a JSON file.
@@ -185,6 +185,9 @@ def dish_from_dict(data):
     Raises ValueError if the data is missing a key, has an unknown kind,
     or contains an invalid value.
     """
+    #Check that the input is a dictionary
+    if not isinstance(data, dict):
+    raise ValueError("Dish data must be a dictionary")
     try:
         # Find the right class from the kind, then build it.
         # Every child takes (name, base_price, option), so one line works for all.
