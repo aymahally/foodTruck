@@ -120,6 +120,19 @@ class Truck:
         order.cancel()
         return order
 
+    def report(self):
+        """Return the day's counts and totals in one dictionary."""
+        counts = {"served": 0, "left": 0, "cancelled": 0, "waiting": 0}
+        for order in self._orders:
+            counts[order.status] += 1
+        return {
+            **counts,
+            "cash": self.cash(),
+            "minutes_left": self.minutes_left(),
+            "rating": self.rating(),
+        }
+
+
     # ---------- Saving and loading ----------
     # Three separate steps: save() writes, load() reads and returns a list,
     # restore() checks that list and swaps it in. load() never changes the truck.
