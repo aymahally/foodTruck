@@ -3,7 +3,7 @@
 # Purpose: Unit tests for dish.py (normal and rejection cases)
 
 import unittest
-from dish import Dish, Drink, Snack, Meal, dish_from_dict
+from dish import Drink, Snack, Meal, dish_from_dict
 
 
 class TestDrink(unittest.TestCase):
@@ -11,7 +11,7 @@ class TestDrink(unittest.TestCase):
         self.assertEqual(Drink("Lemonade", 2.5, "large").price(), 3.75)
 
     def test_small_price(self):
-        self.assertEqual(Drink("Lemonade", 2.5, "small").price(), 2.5)
+        self.assertEqual(Drink("Lemonade", 2.5, "small").price(), 2.5)                                                              
 
     def test_bad_size(self):
         with self.assertRaises(ValueError):
